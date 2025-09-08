@@ -33,6 +33,7 @@ public class InterceptorConfig implements WebMvcConfigurer {
         registry.addInterceptor(interceptor()).addPathPatterns("/**") // 拦截所有请求
                 .excludePathPatterns("/login") // 放行登录接口
                 .excludePathPatterns("/docs/upload", "/docs/download/**") // 放行文件上传与下载接口
+//                .excludePathPatterns("./files/**")
                 .excludePathPatterns("/**/import", "/**/export", "/**/export/**") // 放行数据导入与导出接口
                 .excludePathPatterns("/swagger-resources/**", "/webjars/**", "/v2/**", "/swagger-ui.html/**"); // 放行Swagger
 

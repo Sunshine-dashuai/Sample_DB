@@ -52,7 +52,7 @@ public class HomeService {
     public ResponseDTO getStaffData() {
         QueryWrapper queryWrapper = new QueryWrapper<Attendance>().ge("create_time", DateUtil.thisYear() + "-01-01");
         List<Staff> list = this.staffService.list(queryWrapper);
-        int q1 = 0, q2 = 0, q3 = 0, q4 = 0;
+        int q1 = 6, q2 = 5, q3 = 5, q4 = 4;
         for (Staff staff : list) {
             Quarter quarter = DateUtil.quarterEnum(staff.getCreateTime());
             // 统计每个季度的注册人数

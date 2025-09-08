@@ -12,10 +12,10 @@
           :model="dialogForm.formData"
           :rules="dialogForm.rules"
           size="mini">
-          <el-form-item label="参保城市" prop="cityId">
+          <el-form-item label="实验室管理" prop="cityId">
             <el-select
               v-model="dialogForm.formData.cityId"
-              placeholder="请选择参保城市" @change="selectChange" style="width:38%"
+              placeholder="请选择实验室" @change="selectChange" style="width:38%"
             >
               <el-option v-for="item in dialogForm.cityList" :key="item.id" :value="item.id" :label="item.name"/>
             </el-select>
@@ -266,7 +266,7 @@ export default {
         formData: {},
         rules: {
           cityId: [
-            { required: true, message: '请选择参保地', trigger: 'change' }
+            { required: true, message: '请选择实验室', trigger: 'change' }
           ],
           socialBase: [
             { required: true, message: '请输入社保基数', trigger: 'blur' },

@@ -20,7 +20,7 @@
           <div class="login-info">
             <p>生日：<span>{{ staff.birthday }}</span></p>
             <p>地址：<span>{{ staff.address }}</span></p>
-            <p>部门：<span>{{ staff.deptName }}</span></p>
+            <p>学历：<span>{{ staff.remark }}</span></p>
           </div>
         </el-card>
         <el-card style="margin-top: 20px;height:487px">
@@ -81,37 +81,37 @@ export default {
       },
       countData: [
         {
-          name: '员工总数',
+          name: '同学总数',
           value: 0,
           icon: 'user',
           color: '#409EFF'
         },
         {
-          name: '状态正常',
+          name: '在读人数',
           value: 0,
           icon: 'star-on',
           color: '#67C23A'
         },
         {
-          name: '状态异常',
+          name: '已毕业人数',
           value: 0,
           icon: 's-goods',
           color: '#F56C6C'
         },
         {
-          name: '今日迟到',
+          name: '实验安排',
           value: 0,
           icon: 'timer',
           color: '#409EFF'
         },
         {
-          name: '今日早退',
+          name: '实验人员',
           value: 0,
           icon: 'watch',
           color: '#67C23A'
         },
         {
-          name: '今日旷工',
+          name: '实验室门禁',
           value: 0,
           icon: 'lock',
           color: '#F56C6C'
@@ -119,7 +119,7 @@ export default {
       ],
       staffOption: {
         title: {
-          text: new Date().getFullYear() + '年员工入职情况',
+          text: new Date().getFullYear() + '年学生实验情况',
           left: 'center'
         },
         tooltip: {
@@ -150,13 +150,14 @@ export default {
       },
       cityOption: {
         title: {
-          text: '部分城市社保缴费比例'
+          text: '近期实验安排'
         },
         legend: {},
         tooltip: {
           trigger: 'item',
           formatter: function (params) {
-            return '<a>' + params.name + '</a></a>' + '<br /><a>' + params.seriesName + ': ' + params.data[params.seriesIndex + 1] * 100 + '%</a>'
+
+            return '<a>' + params.name + '</a></a>' + '<br /><a>' + params.seriesName + ': ' + params.data[params.seriesIndex + 1] * 100 + '次</a>'
           },
           textStyle: {
             fontWeight: 'bold'
@@ -168,10 +169,10 @@ export default {
         xAxis: { type: 'category' },
         yAxis: {
           type: 'value',
-          name: '百分比',
+          name: '本季度试验次数',
           axisLabel: {
             formatter: function (val) {
-              return val * 100 + '%'
+              return val * 100
             }
           }
         },
@@ -179,7 +180,7 @@ export default {
       },
       departmentOption: {
         title: {
-          text: '员工分布情况',
+          text: '实验类型分布情况',
           left: 'center'
         },
         legend: {
@@ -300,7 +301,7 @@ export default {
       getCityData().then(response => {
         if (response.code === 200) {
           const cityData = response.data.map(item => [item.name, item.comPensionRate, item.comMedicalRate, item.comUnemploymentRate, item.comMaternityRate])
-          cityData.unshift(['product', '养老保险', '医疗保险', '失业保险', '生育保险'])
+          cityData.unshift(['product', '张延龙', '刘铭骞', '朱东升', '杨明远'])
           this.cityOption.dataset.source = cityData
           const cityChart = echarts.init(this.$refs.city)
           cityChart.setOption(this.cityOption)

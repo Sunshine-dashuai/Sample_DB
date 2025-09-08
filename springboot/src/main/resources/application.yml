@@ -24,7 +24,7 @@ mybatis-plus:
 
 file:
   upload:
-    path: D:\Sample_Database\Sample_DB\files # 文件存储位置
+    path: D:\Sample_Database\Sample_DB\files\ # 文件存储位置
 
 
 

@@ -23,7 +23,7 @@ import java.sql.Timestamp;
 @Getter
 @Setter
 @TableName("soc_city")
-@ApiModel(value = "City对象", description = "参保城市")
+@ApiModel(value = "City对象", description = "实验室")
 public class City implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -32,7 +32,7 @@ public class City implements Serializable {
     private Integer id;
 
     @ExcelColumn("城市")
-    @ApiModelProperty("参保城市")
+    @ApiModelProperty("实验室")
     @TableField("name")
     private String name;
 
